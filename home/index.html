@@ -590,7 +590,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
 <!-- ===== 1. BANNER + CABEÇALHO TRANSPARENTE ===== -->
 <div class="rn-top">
 <div class="rn-header" data-rn-header>
-  <div class="rn-announce"><div class="rn-announce__track"><span class="rn-overline rn-overline--light">Atendimento por WhatsApp de segunda a sábado</span><span class="rn-overline rn-overline--light" aria-hidden="true">Atendimento por WhatsApp de segunda a sábado</span></div></div>
+  <div class="rn-announce"><div class="rn-announce__track"><span class="rn-overline rn-overline--light">Atendimento por WhatsApp de segunda a sexta</span><span class="rn-overline rn-overline--light" aria-hidden="true">Atendimento por WhatsApp de segunda a sexta</span></div></div>
   <div class="rn-header__bar">
     <div class="rn-header__left">
       <button class="rn-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="rn-mega"><svg class="rn-burger__menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="rn-burger__x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -1329,6 +1329,12 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
   });
   i.addEventListener("input",clear);
 })();
+</script>
+<script>/* carrosséis: só o gesto horizontal move a trilha; gesto vertical rola a página */
+(function(){document.querySelectorAll(".rn-ccar__track").forEach(function(t){var x0,y0,dir=null;
+t.addEventListener("touchstart",function(e){if(e.touches.length!==1){return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;dir=null;t.style.touchAction="pan-x pan-y";},{passive:true});
+t.addEventListener("touchmove",function(e){if(dir||e.touches.length!==1){return;}var dx=Math.abs(e.touches[0].clientX-x0),dy=Math.abs(e.touches[0].clientY-y0);if(dx+dy<8){return;}dir=dx>dy*1.2?"x":"y";if(dir==="y"){t.style.touchAction="pan-y";}else{t.style.touchAction="pan-x";}},{passive:true});
+function end(){dir=null;t.style.touchAction="";}t.addEventListener("touchend",end,{passive:true});t.addEventListener("touchcancel",end,{passive:true});});})();
 </script>
 </body>
 </html>
