@@ -164,8 +164,8 @@
 .rn-header.is-compact .rn-menu--l1{width:auto;min-height:0;border-right:0;padding:calc(var(--rn-gutter) - 8px) 0 8px}
 .rn-header.is-compact .rn-menu--aux{position:static;width:auto;border-top:1px solid var(--rn-mega-line);margin-top:8px;padding:16px 0 calc(var(--rn-gutter) - 6px)}
 .rn-header.is-compact .rn-menu a{padding:8px var(--rn-gutter)}
-.rn-header.is-compact .rn-menu ul,.rn-header.is-compact .rn-menu--l1>li>ul,.rn-header.is-compact .rn-menu--l1>li>ul>li>ul{position:absolute;inset:0;width:auto;left:0;border-right:0;padding:6px 0 var(--rn-gutter);overflow-y:auto;opacity:1;visibility:hidden;transform:translateX(100%);transition:transform .25s,visibility .25s}
-.rn-header.is-compact .rn-menu li.is-open>ul{visibility:visible;transform:none;z-index:3}
+.rn-header.is-compact .rn-menu ul,.rn-header.is-compact .rn-menu--l1>li>ul,.rn-header.is-compact .rn-menu--l1>li>ul>li>ul{position:absolute;inset:0;width:auto;left:0;border-right:0;padding:6px 0 var(--rn-gutter);overflow-y:auto;opacity:1;visibility:hidden;transform:translateX(100%);transition:transform .3s cubic-bezier(.25,.1,.25,1),visibility 0s .3s}
+.rn-header.is-compact .rn-menu li.is-open>ul{visibility:visible;transform:none;z-index:3;transition:transform .3s cubic-bezier(.25,.1,.25,1),visibility 0s}
 .rn-header.is-compact .rn-back,.rn-header.is-compact .rn-viewall--compact{display:block}
 .rn-back button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--rn-mega-line);cursor:pointer;color:var(--rn-ink);padding:14px var(--rn-gutter) 20px;text-align:left}
 .rn-back{margin-bottom:16px}
@@ -178,6 +178,18 @@
 .rn-header.is-compact .rn-menu--tiles>.rn-viewall,.rn-header.is-compact .rn-menu--grid>.rn-viewall{grid-column:1/-1}
 .rn-header.is-compact .rn-menu .rn-viewall{margin-top:0}
 .rn-header.is-compact .rn-menu ul:has(>li.is-open)>li:not(.is-open)>a{color:var(--rn-ink)}
+
+/* ===== menu do celular e tablet: gaveta que desliza da esquerda (0,3s). O cabeçalho e a barra de anúncios ficam no lugar; os níveis trocam dentro da gaveta e o bloco de apoio fica fixo no pé ===== */
+.rn-header.is-compact .rn-mega{right:auto;width:min(85vw,420px);height:calc(100dvh - 100%);opacity:1;transform:translateX(-100%);border:0;transition:transform .3s cubic-bezier(.25,.1,.25,1),visibility 0s .3s}
+.rn-header.is-compact.is-open .rn-mega{transform:none;transition:transform .3s cubic-bezier(.25,.1,.25,1),visibility 0s}
+.rn-header.is-compact .rn-mega__panel{height:100%;display:flex;flex-direction:column}
+.rn-header.is-compact .rn-menu--l1{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;padding:calc(var(--rn-gutter) - 8px) 0 0}
+.rn-header.is-compact .rn-menu--aux{flex:none;margin-top:0;background:var(--rn-white);position:relative;z-index:4}
+.rn-header.is-compact .rn-menu--l1>li>a{transition:transform .3s cubic-bezier(.25,.1,.25,1)}
+.rn-header.is-compact .rn-menu--l1:has(>li.is-open)>li>a{transform:translateX(-30%)}
+html.rn-lock{overflow:hidden}
+html.rn-lock .rn-wa-float,html.rn-lock .rn-notes-btn{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.rn-header.is-compact .rn-mega,.rn-header.is-compact .rn-menu ul,.rn-header.is-compact .rn-menu--l1>li>a{transition:none}}
 
 /* ===== Busca: painel sob o cabeçalho, no mesmo padrão do megamenu ===== */
 .rn-header{--rn-search-input-h:72px;--rn-search-body-h:470px;--rn-search-compact-max:min(calc(100dvh - 120px),640px)}
@@ -987,6 +999,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
     header.classList.toggle("is-open",v);
     burger.setAttribute("aria-expanded",v?"true":"false");
     burger.setAttribute("aria-label",v?"Fechar menu":"Abrir menu");
+    document.documentElement.classList.toggle("rn-lock",v&&isCompact());
     if(v){setSearch(false);mega.removeAttribute("inert");openFirst();}else{mega.setAttribute("inert","");closeAll();}
   }
 
@@ -1127,7 +1140,8 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
     var a=li.querySelector(":scope > a"), ul=li.querySelector(":scope > ul");
     if(!a||!ul) return;
     var back=document.createElement("li");back.className="rn-back";
-    back.innerHTML='<button type="button" class="rn-body">Voltar</button>';
+    back.innerHTML='<button type="button" class="rn-body"></button>';
+    back.firstChild.textContent=a.textContent.trim();
     back.firstChild.addEventListener("click",function(){closeBranch(li);syncParent(li);syncMedia();});
     back.firstChild.setAttribute("aria-label","Voltar para "+a.textContent.trim());
     ul.insertBefore(back,ul.firstChild);
