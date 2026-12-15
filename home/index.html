@@ -398,6 +398,8 @@ ul.rn-list{list-style:none;margin:0;padding:0}
 .rn-sw button:hover{border-color:var(--rn-line)}
 .rn-sw button[aria-pressed="true"]{border-color:var(--rn-ink-soft)}
 .rn-card>.rn-btn{margin-top:4px}
+.rn-card__price{margin:12px 0 0;color:var(--rn-ink)}
+.rn-card__inst{margin:2px 0 0;color:var(--rn-mute)}
 .rn-feat .rn-card{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(100%,280px,max(150px,calc((50vw - 342px) * .75)))}
 .rn-feat .rn-card__desc{max-width:100%}
 .rn-feat__photo{position:relative;aspect-ratio:1/1;width:100%}
@@ -486,6 +488,7 @@ dialog.rn-pop::backdrop{background:var(--rn-overlay)}
 .rn-mat__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;padding:56px min(12vw,200px);border-block:1px solid var(--rn-neutral)}
 .rn-mat__col{display:grid;gap:16px;justify-items:center;align-content:start}
 .rn-mat__col .rn-h3{margin:0;max-width:16ch}
+.rn-mat__icon{display:block;width:44px;height:44px;margin-bottom:4px;stroke:var(--rn-mute);fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .rn-mat__col .rn-body{margin:0;max-width:38ch;color:var(--rn-mute)}
 .rn-mat__link{display:inline-flex;align-items:center;min-height:44px;color:var(--rn-ink-soft);text-decoration:none;transition:color .15s}
 .rn-mat__link:hover,.rn-mat__link:focus-visible{color:var(--rn-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
@@ -619,7 +622,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
             <li><a class="rn-body" href="#">Anéis</a></li>
             <li><a class="rn-body" href="#">Brincos</a></li>
             <li><a class="rn-body" href="#">Colares e Pingentes</a></li>
-            <li><a class="rn-body" href="#">Correntes</a></li>
+            
             <li><a class="rn-body" href="#">Pulseiras</a></li>
             <li class="rn-viewall"><a class="rn-body" href="https://wa.me/5531992130902?text=Ol%C3%A1%2C%20gostaria%20de%20ver%20mais%20op%C3%A7%C3%B5es%20de%20joias" target="_blank" rel="noopener" aria-label="Ver mais opções de joias, abre o WhatsApp em uma nova aba">Ver mais opções de joias</a></li>
           </ul>
@@ -651,9 +654,8 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
             <li><a class="rn-body" href="#">Aniversário</a></li>
             <li><a class="rn-body" href="#">Aniversário de Casamento</a></li>
             <li><a class="rn-body" href="#">Batizado</a></li>
-            <li><a class="rn-body" href="#">Nascimento e maternidade</a></li>
+            <li><a class="rn-body" href="#">Maternidade & Infantil</a></li>
             <li><a class="rn-body" href="#">Religiosos</a></li>
-            <li><a class="rn-body" href="#">Infantil</a></li>
           </ul>
         </li>
         <li class="rn-viewall rn-viewall--all" data-note="VER TUDO (menu principal)&#10;Elementor: item do Menu (nível 1), sem submenu. Link = página da loja com todas as peças (WooCommerce, ex.: /loja)&#10;Classe: rn-viewall&#10;PROVISÓRIO: o endereço do link"><a class="rn-body" href="#">Ver tudo</a></li>
@@ -689,8 +691,8 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
 <!-- ===== 2. CATEGORIAS · CARROSSEL ===== -->
 <section class="rn-section" style="padding-inline:0" aria-labelledby="h-cats" data-ccar data-note="CATEGORIAS · CARROSSEL\nElementor: Container + Heading + Loop Carousel (Loop Item de categoria; taxonomia product_cat) com setas ativas, sem autoplay\nClasses: rn-h2 · rn-body · rn-overline\nPROVISÓRIO: card de categoria e setas (sistemas Card e Botões); ícone no lugar da foto">
   <div class="rn-section__head" style="padding-inline:var(--rn-gutter)">
-    <h2 class="rn-h2" id="h-cats">Nossas criações</h2>
-    <p class="rn-body rn-text-mute">Descubra a variedade de nossas peças</p>
+    <h2 class="rn-h2" id="h-cats">Nossa curadoria</h2>
+    <p class="rn-body rn-text-mute">Descubra a variedade de nossas joias</p>
   </div>
   <div class="rn-ccar" role="region" aria-roledescription="carrossel" aria-label="Categorias de peças">
     <div class="rn-ccar__ctrl">
@@ -700,10 +702,9 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
     <ul class="rn-ccar__track">
 <li class="rn-ccar__item"><a class="rn-cat" href="#"><span class="rn-cat__art"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="30" r="11"/><path d="M19 12l5-6 5 6-5 6z"/></svg></span><span class="rn-overline">Anéis</span></a></li>
 <li class="rn-ccar__item"><a class="rn-cat" href="#"><span class="rn-cat__art"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="12" r="5"/><path d="M14 17v14"/><circle cx="14" cy="36" r="5"/><circle cx="34" cy="12" r="5"/><path d="M34 17v14"/><circle cx="34" cy="36" r="5"/></svg></span><span class="rn-overline">Brincos</span></a></li>
-<li class="rn-ccar__item"><a class="rn-cat" href="#"><span class="rn-cat__art"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6c4 14 10 22 16 22s12-8 16-22"/><circle cx="24" cy="34" r="5"/></svg></span><span class="rn-overline">Colares e pingentes</span></a></li>
+<li class="rn-ccar__item"><a class="rn-cat" href="#"><span class="rn-cat__art"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6c4 14 10 22 16 22s12-8 16-22"/><circle cx="24" cy="34" r="5"/></svg></span><span class="rn-overline">Colares e Pingentes</span></a></li>
 <li class="rn-ccar__item"><a class="rn-cat" href="#"><span class="rn-cat__art"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="9" ry="16"/><ellipse cx="24" cy="24" rx="5" ry="16"/></svg></span><span class="rn-overline">Pulseiras</span></a></li>
 <li class="rn-ccar__item"><a class="rn-cat" href="#"><span class="rn-cat__art"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="10"/><circle cx="29" cy="24" r="10"/></svg></span><span class="rn-overline">Alianças</span></a></li>
-<li class="rn-ccar__item"><a class="rn-cat" href="#"><span class="rn-cat__art"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="10" r="4"/><path d="M24 14v5"/><path d="M24 19c7 6 9 11 0 20-9-9-7-14 0-20z"/></svg></span><span class="rn-overline">Berloques</span></a></li>
     </ul>
   </div>
 </section>
@@ -719,7 +720,8 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
       <h3 class="rn-body rn-card__title rn-feat__name"><a href="#produto-1">Pendente Aurora</a></h3>
       <p class="rn-caption rn-card__desc">Ouro amarelo, ouro branco, diamante, turquesa</p>
       <div class="rn-sw" role="group" aria-label="Cor do ouro de Pendente Aurora"><button type="button" data-c="amarelo" aria-pressed="true" aria-label="Ouro amarelo"></button><button type="button" data-c="branco" aria-pressed="false" aria-label="Ouro branco"></button><button type="button" data-c="rose" aria-pressed="false" aria-label="Ouro rosé"></button></div>
-      <a class="rn-btn rn-button" href="#produto-1" aria-label="Ver mais: Pendente Aurora">Ver mais</a>
+      <p class="rn-body rn-card__price">R$ 6.800,00</p>
+      <p class="rn-caption rn-card__inst">10x de R$ 680,00 sem juros</p>
     </div>
   </div>
 <div class="rn-feat__slide" role="group" aria-roledescription="slide" aria-label="2 de 5">
@@ -728,7 +730,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
       <h3 class="rn-body rn-card__title rn-feat__name"><a href="#produto-2">Anel Solitário Lua</a></h3>
       <p class="rn-caption rn-card__desc">Ouro 18k, diamante de 3 pontos</p>
       <div class="rn-sw" role="group" aria-label="Cor do ouro de Anel Solitário Lua"><button type="button" data-c="amarelo" aria-pressed="true" aria-label="Ouro amarelo"></button><button type="button" data-c="branco" aria-pressed="false" aria-label="Ouro branco"></button><button type="button" data-c="rose" aria-pressed="false" aria-label="Ouro rosé"></button></div>
-      <a class="rn-btn rn-button" href="#produto-2" aria-label="Ver mais: Anel Solitário Lua">Ver mais</a>
+      <a class="rn-btn rn-button" href="#produto-2" aria-label="Consultar preço: Anel Solitário Lua">Consultar preço</a>
     </div>
   </div>
 <div class="rn-feat__slide" role="group" aria-roledescription="slide" aria-label="3 de 5">
@@ -737,7 +739,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
       <h3 class="rn-body rn-card__title rn-feat__name"><a href="#produto-3">Brincos Orvalho</a></h3>
       <p class="rn-caption rn-card__desc">Ouro branco, safira e diamantes</p>
       <div class="rn-sw" role="group" aria-label="Cor do ouro de Brincos Orvalho"><button type="button" data-c="amarelo" aria-pressed="true" aria-label="Ouro amarelo"></button><button type="button" data-c="branco" aria-pressed="false" aria-label="Ouro branco"></button><button type="button" data-c="rose" aria-pressed="false" aria-label="Ouro rosé"></button></div>
-      <a class="rn-btn rn-button" href="#produto-3" aria-label="Ver mais: Brincos Orvalho">Ver mais</a>
+      <a class="rn-btn rn-button" href="#produto-3" aria-label="Consultar preço: Brincos Orvalho">Consultar preço</a>
     </div>
   </div>
 <div class="rn-feat__slide" role="group" aria-roledescription="slide" aria-label="4 de 5">
@@ -746,7 +748,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
       <h3 class="rn-body rn-card__title rn-feat__name"><a href="#produto-4">Pulseira Elos Finos</a></h3>
       <p class="rn-caption rn-card__desc">Ouro amarelo 18k, fecho de segurança</p>
       <div class="rn-sw" role="group" aria-label="Cor do ouro de Pulseira Elos Finos"><button type="button" data-c="amarelo" aria-pressed="true" aria-label="Ouro amarelo"></button><button type="button" data-c="branco" aria-pressed="false" aria-label="Ouro branco"></button><button type="button" data-c="rose" aria-pressed="false" aria-label="Ouro rosé"></button></div>
-      <a class="rn-btn rn-button" href="#produto-4" aria-label="Ver mais: Pulseira Elos Finos">Ver mais</a>
+      <a class="rn-btn rn-button" href="#produto-4" aria-label="Consultar preço: Pulseira Elos Finos">Consultar preço</a>
     </div>
   </div>
 <div class="rn-feat__slide" role="group" aria-roledescription="slide" aria-label="5 de 5">
@@ -755,7 +757,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
       <h3 class="rn-body rn-card__title rn-feat__name"><a href="#produto-5">Colar Ponto de Luz</a></h3>
       <p class="rn-caption rn-card__desc">Ouro rosé, diamante central</p>
       <div class="rn-sw" role="group" aria-label="Cor do ouro de Colar Ponto de Luz"><button type="button" data-c="amarelo" aria-pressed="true" aria-label="Ouro amarelo"></button><button type="button" data-c="branco" aria-pressed="false" aria-label="Ouro branco"></button><button type="button" data-c="rose" aria-pressed="false" aria-label="Ouro rosé"></button></div>
-      <a class="rn-btn rn-button" href="#produto-5" aria-label="Ver mais: Colar Ponto de Luz">Ver mais</a>
+      <a class="rn-btn rn-button" href="#produto-5" aria-label="Consultar preço: Colar Ponto de Luz">Consultar preço</a>
     </div>
   </div>
   </div>
@@ -765,24 +767,24 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
 </section>
 
 <!-- ===== 4. MATERIAIS · FAIXA DE DESTAQUE (substitui o item Materiais do megamenu) ===== -->
-<section class="rn-section rn-mat" aria-labelledby="h-mat" data-note="MATERIAIS · FAIXA DE DESTAQUE\nElementor: Container → Heading H2 + Container de 3 colunas com linha fina em cima e embaixo; cada coluna: Heading H3 + Text Editor + Button de texto (link do filtro de material da loja)\nClasses: rn-h2 · rn-h3 · rn-body · rn-overline\nSubstitui o item 'Materiais' do megamenu, que foi removido\nPROVISÓRIO: textos das colunas; links dos filtros ainda não definidos">
+<section class="rn-section rn-mat" aria-labelledby="h-mat" data-note="MATERIAIS · FAIXA DE DESTAQUE\nElementor: Container → Heading H2 + Container de 3 colunas com linha fina em cima e embaixo; cada coluna: Heading H3 + Text Editor\nClasses: rn-h2 · rn-h3 · rn-body · rn-overline\nSubstitui o item 'Materiais' do megamenu, que foi removido\nPROVISÓRIO: textos das colunas">
   <div class="rn-mat__in">
-    <h2 class="rn-h2" id="h-mat">Só trabalhamos com ouro 18k, diamantes e pedras preciosas</h2>
+    <h2 class="rn-h2" id="h-mat">Só trabalhamos com Ouro, Diamantes e Pedras preciosas</h2>
     <div class="rn-mat__cols">
       <div class="rn-mat__col">
+        <svg class="rn-mat__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 36h32l-6-14H14z"/><path d="M14 22l3-7h14l3 7"/></svg>
         <h3 class="rn-h3">Ouro 18k</h3>
-        <p class="rn-body">Toda a nossa joalheria é feita em ouro 18k.</p>
-        <a class="rn-overline rn-mat__link" href="#">Ver peças em ouro 18k</a>
+        <p class="rn-body">Todas as nossas joias são produzidas em Ouro 18k.</p>
       </div>
       <div class="rn-mat__col">
+        <svg class="rn-mat__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10h20l8 10-18 20L6 20z"/><path d="M6 20h36M18 10l-4 10 10 20 10-20-4-10"/></svg>
         <h3 class="rn-h3">Diamantes</h3>
-        <p class="rn-body">Trabalhamos apenas com diamantes verdadeiros.</p>
-        <a class="rn-overline rn-mat__link" href="#">Ver peças com diamantes</a>
+        <p class="rn-body">Trabalhamos apenas com Diamantes naturais.</p>
       </div>
       <div class="rn-mat__col">
+        <svg class="rn-mat__icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="12" ry="16"/><ellipse cx="24" cy="24" rx="6" ry="9"/><path d="M24 8v7M24 33v7M12 24h6M30 24h6"/></svg>
         <h3 class="rn-h3">Pedras preciosas</h3>
         <p class="rn-body">Só usamos pedras preciosas, escolhidas uma a uma para cada peça.</p>
-        <a class="rn-overline rn-mat__link" href="#">Ver peças com pedras preciosas</a>
       </div>
     </div>
   </div>

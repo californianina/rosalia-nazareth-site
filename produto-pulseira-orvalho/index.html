@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulseira Orvalho – Rosália Nazareth Joias</title>
-<meta name="claude:search" content="Página de produto de uma joalheria: galeria de fotos verticais, nome e descrição da pulseira, escolha de cor do ouro e tamanho, código da peça, botão para consultar pelo WhatsApp com o código, detalhes em sanfona, peças relacionadas e perguntas frequentes. Sem preço e sem compra pelo site.">
+<title>Produto – Pulseira Orvalho – Rosália Nazareth Joias</title>
+<meta name="claude:search" content="Página de produto de uma joalheria: galeria de fotos verticais, nome e descrição da pulseira, escolha de cor do ouro e tamanho, código da peça, botão para consultar pelo WhatsApp com o código, detalhes em sanfona, peças relacionadas e perguntas frequentes. Com preço, parcelamento e desconto conforme a forma de pagamento escolhida; sem compra pelo site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -560,6 +560,16 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
 .rn-prow__v{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}
 .rn-prow__v>.rn-body{margin:0}
 .rn-prow .rn-sw{margin:0;gap:16px}
+.rn-pinfo__top .rn-pprice{margin-top:4px}
+.rn-psel{-webkit-appearance:none;appearance:none;min-height:44px;max-width:100%;padding:0 24px 0 0;border:0;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23222222' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center/16px 16px;color:var(--rn-ink-soft);text-align:right;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.rn-psel:hover{color:var(--rn-ink)}
+.rn-psel:focus-visible{outline:2px solid var(--rn-ink);outline-offset:2px}
+.rn-ppay .rn-btn{min-height:44px}
+.rn-psize{width:min(220px,60%);min-height:44px;padding:0;border:0;border-bottom:1px solid var(--rn-line);border-radius:0;background:transparent;color:var(--rn-ink);font:400 14px/1.6 var(--rn-font-body);text-align:right;-webkit-appearance:none;appearance:none}
+.rn-psize::placeholder{color:var(--rn-mute);opacity:1}
+.rn-psize:hover{border-bottom-color:var(--rn-ink-soft)}
+.rn-psize:focus{outline:0;border-bottom-color:var(--rn-ink);box-shadow:0 1px 0 var(--rn-ink)}
+@media (max-width:767px){.rn-psize{font-size:16px}}
 .rn-prow--btn{width:100%;padding:0;border:0;border-top:1px solid var(--rn-neutral);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:64px}
 .rn-prow__l{display:grid;gap:2px}
 .rn-prow__l .rn-body{margin:0}
@@ -765,8 +775,10 @@ dialog.rn-sheet::backdrop{background:var(--rn-overlay)}
   </section>
 
   <section class="rn-pinfo" aria-labelledby="h-prod">
-    <div class="rn-pinfo__top" data-note="TÍTULO E DESCRIÇÃO&#10;Elementor: Product Title (H1), Product Short Description&#10;Classes: rn-h2 · rn-body&#10;Sem preço: o preço do WooCommerce fica oculto (catálogo só vitrine)&#10;PROVISÓRIO: texto de exemplo">
+    <div class="rn-pinfo__top" data-note="TÍTULO E DESCRIÇÃO&#10;Elementor: Product Title (H1), Product Short Description&#10;Classes: rn-h2 · rn-body&#10;Preço: Product Price (WooCommerce) logo abaixo do título; a linha de condições muda com a forma de pagamento escolhida&#10;PROVISÓRIO: texto de exemplo, preço R$ 5.900,00, 5% no Pix e até 6x sem juros no cartão (a cliente define)">
       <h1 class="rn-h2" id="h-prod">Pulseira Orvalho</h1>
+      <p class="rn-h3 rn-pprice" id="rn-pprice">R$ 5.900,00</p>
+      <p class="rn-caption rn-muted" data-pay-info></p>
       <p class="rn-body rn-text-mute">Pulseira em ouro 18k com acabamento ciselado, com três diamantes. Feita à mão no ateliê.</p>
     </div>
 
@@ -774,24 +786,27 @@ dialog.rn-sheet::backdrop{background:var(--rn-overlay)}
       <span class="rn-overline">Cor</span>
       <div class="rn-prow__v"><span class="rn-body" data-cor-name></span><div class="rn-sw" role="group" aria-label="Cor do ouro" id="rn-psw"><button type="button" data-c="amarelo" data-name="Ouro amarelo" data-code="14481-YG" aria-pressed="false" aria-label="Ouro amarelo"></button><button type="button" data-c="branco" data-name="Ouro branco" data-code="14481-WG" aria-pressed="false" aria-label="Ouro branco"></button><button type="button" data-c="rose" data-name="Ouro rosé" data-code="14481-PG" aria-pressed="false" aria-label="Ouro rosé"></button></div></div>
     </div>
-    <button class="rn-prow rn-prow--btn" type="button" id="rn-psize-open" aria-haspopup="dialog" aria-controls="rn-sheet" data-note="TAMANHO&#10;Elementor: o atributo Tamanho abre um Popup (Popup Builder, gatilho: clique no contêiner). Dentro: opções de tamanho, tabela de medidas e botão de escolher&#10;A linha mostra &quot;Ver tamanhos disponíveis&quot; e, depois de escolher, o tamanho escolhido. Escolher é opcional: sem escolha, a mensagem do WhatsApp sai só com nome e ID da peça&#10;Classe da linha: rn-prow (a mesma de Cor)&#10;PROVISÓRIO: tamanhos P, M e G e as medidas; a cliente define">
-      <span class="rn-overline">Tamanho</span>
-      <span class="rn-prow__r"><span class="rn-body rn-pguide" data-size-name>Ver tamanhos disponíveis</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
-    </button>
+    <div class="rn-prow" data-note="TAMANHO&#10;Elementor: campo de texto livre (widget HTML ou campo do Form) na própria linha; a cliente digita o próprio tamanho&#10;O texto entra na mensagem do WhatsApp e do agendamento. Preencher é opcional: vazio, a mensagem sai sem tamanho&#10;Classe da linha: rn-prow (a mesma de Cor) · campo: rn-psize">
+      <label class="rn-overline" for="rn-psize">Tamanho</label>
+      <input class="rn-body rn-psize" id="rn-psize" type="text" name="tamanho" placeholder="Ex.: pulso de 16 cm" autocomplete="off" maxlength="40">
+    </div>
+    <div class="rn-prow" data-note="PAGAMENTO&#10;Elementor: botões de opção (HTML/JS) ou plugin de parcelamento/desconto por forma de pagamento&#10;A escolha muda a linha de condições abaixo do preço e entra na mensagem do WhatsApp. Escolher é opcional&#10;PROVISÓRIO: 5% no Pix, até 6x sem juros no cartão">
+      <span class="rn-overline">Pagamento</span>
+      <div class="rn-prow__v"><label class="rn-sr" for="rn-ppay">Forma de pagamento</label><select class="rn-body rn-psel" id="rn-ppay"><option value="" selected>Selecionar meio de pagamento</option><option value="pix">Pix com 5% de desconto</option><option value="cartao">Cartão</option></select></div>
+    </div>
 
-    <div class="rn-pcta" data-note="CONSULTA PELO WHATSAPP (no lugar de &quot;Adicionar ao carrinho&quot;)&#10;Elementor: widget Botão com link dinâmico https://wa.me/55XXXXXXXXXXX?text=… contendo nome da peça, código (SKU), cor e tamanho. A cor e o tamanho escolhidos entram na mensagem&#10;WooCommerce: remover o botão de compra e o preço; exibir o SKU como código da peça&#10;PROVISÓRIO: número de WhatsApp; botão só texto (Botões). Se a cliente preferir um botão cheio, é uma variação do sistema">
-      <p class="rn-body rn-muted">Código da peça: <strong class="rn-pcode" id="rn-pcode">14481</strong></p>
+    <div class="rn-pcta" data-note="CONSULTA PELO WHATSAPP (no lugar de &quot;Adicionar ao carrinho&quot;)&#10;Elementor: widget Botão com link dinâmico https://wa.me/55XXXXXXXXXXX?text=… contendo nome da peça, código (SKU), cor e tamanho. A cor e o tamanho escolhidos entram na mensagem&#10;WooCommerce: remover o botão de compra; o SKU não aparece na página, só vai na mensagem do WhatsApp&#10;PROVISÓRIO: número de WhatsApp; botão só texto (Botões). Se a cliente preferir um botão cheio, é uma variação do sistema">
       <div class="rn-pcta__btns">
       <a class="rn-btn rn-button rn-pcta__btn" id="rn-wa" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span><span class="rn-lf">Consultar pelo WhatsApp</span><span class="rn-ls">Comprar</span></span><span class="rn-sr"> (abre em nova aba)</span></a>
       <a class="rn-btn rn-button rn-pcta__btn" id="rn-book" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener"><svg class="rn-pcta__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 4.5h19v17h-19zM2.5 9.5h19M7.5 2v5M16.5 2v5"/></svg><span><span class="rn-lf">Agendar um horário</span><span class="rn-ls">Agendar horário</span></span><span class="rn-sr"> (abre em nova aba)</span></a>
       </div>
-      <p class="rn-caption rn-text-mute">Atendimento de segunda a sábado. A disponibilidade da peça não é garantida: consulte-a mediante atendimento.</p>
+      <p class="rn-caption rn-text-mute">Atendimento de segunda a sexta. A disponibilidade da peça não é garantida: consulte-a mediante atendimento. Os preços podem variar de acordo com a oscilação do ouro e do dólar.</p>
     </div>
 
-    <div class="rn-pacs" data-note="DETALHES&#10;Elementor: widget Accordion (ou Toggle). Conteúdo vem de campos da peça ou texto fixo&#10;Classe: rn-fg (a mesma dos grupos do filtro)&#10;PROVISÓRIO: textos e medidas de exemplo">
-      <details class="rn-fg rn-pacc" open><summary class="rn-overline">Descrição e detalhes</summary><div class="rn-body rn-pacc__b"><dl class="rn-spec"><div><dt>Metal</dt><dd>Ouro 18k</dd></div><div><dt>Pedras</dt><dd>3 diamantes</dd></div><div><dt>Largura</dt><dd>6 mm</dd></div><div><dt>Acabamento</dt><dd>Ciselado</dd></div></dl></div></details>
-      <details class="rn-fg rn-pacc"><summary class="rn-overline">Cuidados</summary><div class="rn-body rn-pacc__b"><p>Guarde a joia separada das outras peças, longe de perfumes e produtos de limpeza. Limpe com flanela macia.</p></div></details>
-      <details class="rn-fg rn-pacc"><summary class="rn-overline">Atendimento</summary><div class="rn-body rn-pacc__b"><p>Atendemos por WhatsApp de segunda a sábado. Informe o código da peça para confirmarmos disponibilidade, prazo e forma de pagamento.</p></div></details>
+    <div class="rn-pacs" data-note="DETALHES&#10;Elementor: widget Accordion (ou Toggle). Conteúdo vem de campos da peça ou texto fixo&#10;Cuidados: texto geral, igual para todas as peças, cadastrado uma única vez (Widget Global ou Template do Elementor) e repetido em todas as páginas de produto&#10;Classe: rn-fg (a mesma dos grupos do filtro)&#10;PROVISÓRIO: textos e medidas de exemplo">
+      <details class="rn-fg rn-pacc" open><summary class="rn-overline">Descrição e detalhes</summary><div class="rn-body rn-pacc__b"><dl class="rn-spec"><div><dt>Metal</dt><dd>Ouro 18k</dd></div><div><dt>Quilatagem</dt><dd>1ct</dd></div><div><dt>Pedras</dt><dd>3 diamantes</dd></div><div><dt>Medida</dt><dd>6 mm</dd></div></dl></div></details>
+      <details class="rn-fg rn-pacc"><summary class="rn-overline">Cuidados</summary><div class="rn-body rn-pacc__b"><p>Guarde cada joia separada das outras peças, longe de perfumes, cremes e produtos de limpeza. Limpe com flanela macia e seca.</p></div></details>
+      <details class="rn-fg rn-pacc"><summary class="rn-overline">Atendimento</summary><div class="rn-body rn-pacc__b"><p>Atendemos por WhatsApp de segunda a sexta. Envie uma captura de tela da peça para confirmarmos disponibilidade, prazo e forma de pagamento.</p></div></details>
     </div>
   </section>
 </div>
@@ -841,7 +856,7 @@ dialog.rn-sheet::backdrop{background:var(--rn-overlay)}
 <section class="rn-section rn-pfaq" aria-labelledby="h-faq" data-note="PERGUNTAS FREQUENTES&#10;Elementor: widget Accordion&#10;Classe: rn-fg&#10;PROVISÓRIO: perguntas e respostas de exemplo, a cliente revisa">
   <div class="rn-section__in rn-pfaq__in">
     <div class="rn-section__head"><h2 class="rn-h2" id="h-faq">Perguntas frequentes</h2></div>
-    <div><details class="rn-fg rn-pacc"><summary class="rn-overline">Como faço para comprar?</summary><div class="rn-body rn-pacc__b"><p>Toda a compra é feita pelo <a class="rn-tl" data-wa href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">WhatsApp<span class="rn-sr"> (abre em nova aba)</span></a>. Ao falar conosco, a conversa abre com o código da peça já escrito, e nossa equipe confirma disponibilidade, prazo e forma de pagamento.</p></div></details><details class="rn-fg rn-pacc"><summary class="rn-overline">A peça pode ser feita em outro ouro ou tamanho?</summary><div class="rn-body rn-pacc__b"><p>Sim. Informe a cor do ouro e o tamanho no <a class="rn-tl" data-wa href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">atendimento<span class="rn-sr"> (abre em nova aba)</span></a> e confirmamos o prazo de produção.</p></div></details><details class="rn-fg rn-pacc"><summary class="rn-overline">Posso ver a peça pessoalmente?</summary><div class="rn-body rn-pacc__b"><p>Atendemos em Belo Horizonte, com hora marcada. Para <a class="rn-tl" data-book href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">agendar um horário<span class="rn-sr"> (abre em nova aba)</span></a>, fale conosco pelo <a class="rn-tl" data-wa href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">WhatsApp<span class="rn-sr"> (abre em nova aba)</span></a>.</p></div></details><details class="rn-fg rn-pacc"><summary class="rn-overline">Como cuidar da joia?</summary><div class="rn-body rn-pacc__b"><p>Guarde separada das outras peças, evite perfumes e produtos de limpeza e limpe com flanela macia.</p></div></details></div>
+    <div><details class="rn-fg rn-pacc"><summary class="rn-overline">Como faço para comprar?</summary><div class="rn-body rn-pacc__b"><p>A compra online é feita pelo <a class="rn-tl" data-wa href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">WhatsApp<span class="rn-sr"> (abre em nova aba)</span></a>. Envie uma captura de tela da peça para nossa equipe confirmar disponibilidade, prazo e forma de pagamento.</p></div></details><details class="rn-fg rn-pacc"><summary class="rn-overline">A peça pode ser feita em outro ouro ou tamanho? É possível fazer ajustes?</summary><div class="rn-body rn-pacc__b"><p>É possível ajustar a medida do anel, como diminuir o tamanho, mas cada caso deve ser consultado diretamente com nossa equipe. Informe a cor do ouro, o tamanho ou o ajuste desejado no <a class="rn-tl" data-wa href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">atendimento<span class="rn-sr"> (abre em nova aba)</span></a> e nossa equipe confirma se é possível e qual o prazo de produção ou do ajuste.</p></div></details><details class="rn-fg rn-pacc"><summary class="rn-overline">Posso ver a peça pessoalmente?</summary><div class="rn-body rn-pacc__b"><p>Atendemos em Belo Horizonte, com hora marcada. Para <a class="rn-tl" data-book href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">agendar um horário<span class="rn-sr"> (abre em nova aba)</span></a>, fale conosco pelo <a class="rn-tl" data-wa href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">WhatsApp<span class="rn-sr"> (abre em nova aba)</span></a>.</p></div></details><details class="rn-fg rn-pacc"><summary class="rn-overline">Como cuidar da joia?</summary><div class="rn-body rn-pacc__b"><p>Guarde separada das outras peças, evite perfumes e produtos de limpeza e limpe com flanela macia.</p></div></details></div>
   </div>
 </section>
 <p class="rn-sr" id="rn-live" role="status" aria-live="polite"></p>
@@ -1193,16 +1208,27 @@ dialog.rn-sheet::backdrop{background:var(--rn-overlay)}
 (function(){
   var NAME="Pulseira Orvalho", WA="55XXXXXXXXXXX";
   var gal=document.getElementById("rn-pgal"), dots=[].slice.call(document.querySelectorAll(".rn-pdots__d"));
-  var sw=document.getElementById("rn-psw"), sheet=document.getElementById("rn-sheet"), sform=document.getElementById("rn-sform"), sopen=document.getElementById("rn-psize-open"), sname=document.querySelector("[data-size-name]"), size="";
+  var sw=document.getElementById("rn-psw"), sizeIn=document.getElementById("rn-psize"), size="";
   var nameEl=document.querySelector("[data-cor-name]"), codeEl=document.getElementById("rn-pcode"), wa=document.getElementById("rn-wa"), book=document.getElementById("rn-book"), wal=[].slice.call(document.querySelectorAll("[data-wa]")), bol=[].slice.call(document.querySelectorAll("[data-book]"));
   var live=document.getElementById("rn-live");
+  var PRICE=5900, PIX=0.05, PARC=6, pay="", payBox=document.getElementById("rn-ppay"), payInfo=document.querySelector("[data-pay-info]"), priceEl=document.getElementById("rn-pprice");
+  function brl(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+  function payText(){
+    var pix=brl(PRICE*(1-PIX)), parc=PARC+"x de "+brl(PRICE/PARC)+" sem juros";
+    if(pay==="pix"){priceEl.textContent=pix;return "À vista no Pix, com "+Math.round(PIX*100)+"% de desconto sobre "+brl(PRICE)+".";}
+    priceEl.textContent=brl(PRICE);
+    if(pay==="cartao"){return "No cartão em até "+parc+".";}
+    return "Até "+parc+" no cartão ou "+pix+" no Pix ("+Math.round(PIX*100)+"% de desconto).";
+  }
+  function payMsg(){return pay==="pix"?", pagamento no Pix":(pay==="cartao"?", pagamento no cartão":"");}
   function cur(box){return box.querySelector('[aria-pressed="true"]');}
   var BASE="14481";
   function update(msg){
     var c=cur(sw), code=c?c.dataset.code:BASE;
-    nameEl.textContent=c?c.dataset.name:""; codeEl.textContent=code; if(c){gal.dataset.cor=c.dataset.c;}
-    sname.textContent=size||"Ver tamanhos disponíveis";
-    var text="Olá! Tenho interesse na peça "+NAME+" (ID "+code+")"+(c?", cor "+c.dataset.name.toLowerCase():"")+(size?", tamanho "+size.toLowerCase():"")+".";
+    nameEl.textContent=c?c.dataset.name:""; if(codeEl){codeEl.textContent=code;} if(c){gal.dataset.cor=c.dataset.c;}
+    size=sizeIn.value.trim();
+    payInfo.textContent=payText();
+    var text="Olá! Tenho interesse na peça "+NAME+" (ID "+code+")"+(c?", cor "+c.dataset.name.toLowerCase():"")+(size?", tamanho "+size.toLowerCase():"")+payMsg()+".";
     wa.href="https://wa.me/"+WA+"?text="+encodeURIComponent(text);
     wal.forEach(function(a){a.href=wa.href;});
     book.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Gostaria de agendar um horário para ver a peça "+NAME+" (ID "+code+")"+(c?", cor "+c.dataset.name.toLowerCase():"")+(size?", tamanho "+size.toLowerCase():"")+".");
@@ -1210,12 +1236,14 @@ dialog.rn-sheet::backdrop{background:var(--rn-overlay)}
     if(msg&&live){live.textContent=msg;}
   }
   function pick(box,e){var b=e.target.closest("button");if(!b||!box.contains(b))return null;[].forEach.call(box.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});return b;}
+  payBox.querySelector('option[value="pix"]').textContent="Pix com "+Math.round(PIX*100)+"% de desconto";
+  payBox.addEventListener("change",function(){pay=payBox.value;update(payText());});
   sw.addEventListener("click",function(e){var b=pick(sw,e);if(b)update("Cor: "+b.dataset.name+". Código "+b.dataset.code+".");});
-  sopen.addEventListener("click",function(){var r=size&&sform.querySelector('input[value="'+size+'"]');if(r){r.checked=true;}sheet.showModal();});
-  sheet.querySelector("[data-close]").addEventListener("click",function(){sheet.close();});
-  sheet.addEventListener("click",function(e){if(e.target===sheet){sheet.close();}});
-  sheet.addEventListener("close",function(){sopen.focus();});
-  sform.addEventListener("submit",function(){var r=sform.querySelector("input:checked");if(r){size=r.value;update("Tamanho: "+size+".");}});
+  sizeIn.addEventListener("input",function(){update();});
+  
+  
+  
+  
   update();
   /* pontos do carrossel (celular) */
   gal.addEventListener("scroll",function(){

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulseiras – Rosália Nazareth Joias</title>
+<title>Catálogo – Pulseiras – Rosália Nazareth Joias</title>
 <meta name="claude:search" content="Página de catálogo de uma joalheria: título e descrição da categoria Pulseiras, barra Filtrar por com contagem, grade de 24 peças com foto vertical, cores de ouro e link Ver mais, banner editorial na grade, painel lateral de filtros e botão para ver mais peças. Visual limpo, fundo branco, sem preços nem botão de compra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -432,6 +432,11 @@ ul.rn-list{list-style:none;margin:0;padding:0}
 .rn-more{display:grid;justify-items:center;gap:8px;padding:64px var(--rn-gutter) 96px;text-align:center}
 .rn-more[hidden]{display:none}
 .rn-more .rn-caption{margin:0;color:var(--rn-ink-soft)}
+.rn-pag{display:flex;align-items:center;gap:8px}
+.rn-pag__list{display:flex;list-style:none;margin:0;padding:0;gap:4px}
+.rn-pag__n{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--rn-ink-soft);cursor:pointer;transition:color .15s}
+.rn-pag__n:hover{color:var(--rn-ink)}
+.rn-pag__n[aria-current="page"]{color:var(--rn-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 
 /* Painel de filtros */
 dialog.rn-drawer{margin:0;padding:0;border:0;width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;inset:0 auto 0 0;background:var(--rn-white);color:var(--rn-ink);overflow:hidden}
@@ -663,7 +668,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
 </div>
 
 <h2 class="rn-sr">Peças</h2>
-<ul class="rn-grid" data-note="GRADE DE PRODUTOS&#10;Elementor: Loop Grid (4 colunas no desktop, 3 no tablet, 2 no celular; espaço 16 px entre colunas e 48 px entre linhas) com Loop Item de produto&#10;Paginação: Carregar mais (Load More). 12 peças por vez&#10;PROVISÓRIO: ordem, filtros e banner dependem do plugin de filtro">
+<ul class="rn-grid" data-note="GRADE DE PRODUTOS&#10;Elementor: Loop Grid (4 colunas no desktop, 3 no tablet, 1 no celular por padrão, com botão para 2; espaço 16 px entre colunas e 48 px entre linhas) com Loop Item de produto&#10;Paginação: números com Anterior/Próxima. 12 peças por página&#10;PROVISÓRIO: ordem, filtros e banner dependem do plugin de filtro">
     <li class="rn-card" data-i="0" data-colecao="01" data-cores="branco amarelo rose" data-pedras="diamante" data-cor="branco" data-note="CARD DE PRODUTO (Loop Item)&#10;Elementor: Loop Item com Imagem do produto (3:4), Título, Variation Swatches do atributo Cor e botão de texto &quot;Ver mais&quot; (oculto no celular: a foto e o título já levam ao produto)&#10;Foto 2 (hover) = primeira imagem da galeria do produto. Clicar numa cor troca a foto e o link (?attribute_pa_cor=…)&#10;Descrição (cinza, 12 px) = material e pedras: Elementor Dynamic Tag do campo do produto (ex.: atributos Cor e Pedra)&#10;Sem preço e sem botão de compra: catálogo só vitrine&#10;PROVISÓRIO: swatches e cartão (sistemas Botões e Card); fotos como blocos sólidos (Imagens)">
       <a class="rn-card__media" href="#produto-1" tabindex="-1" aria-hidden="true"><span class="rn-card__img"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="18" ry="10"/><ellipse cx="24" cy="24" rx="13" ry="6"/></svg></span><span class="rn-card__alt"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="7"/><path d="M10 42c0-9 6-14 14-14s14 5 14 14"/></svg></span></a>
       <h3 class="rn-body rn-card__title"><a href="#produto-1">Pulseira Elos Finos</a></h3>
@@ -832,10 +837,10 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
 </ul>
 <p class="rn-empty rn-body" data-empty hidden>Nenhuma peça com esses filtros. Tire algum filtro para ver mais peças.</p>
 
-<div class="rn-more" data-more data-note="CARREGAR MAIS&#10;Elementor: paginação do Loop Grid em &quot;Carregar mais ao clicar&quot;&#10;PROVISÓRIO: botão só texto (Botões)">
-  <p class="rn-caption" data-more-info>Mostrando 12 de 24 peças</p>
-  <button class="rn-btn rn-button" type="button">Ver mais peças</button>
-</div>
+<nav class="rn-more" data-more aria-label="Páginas" data-note="PAGINAÇÃO&#10;Elementor: paginação do Loop Grid em &quot;Números + Anterior/Próxima&quot;. 12 peças por página&#10;PROVISÓRIO: números e setas só texto (Botões)">
+  <div class="rn-pag"><button class="rn-arrow" type="button" data-prev aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><ol class="rn-pag__list" data-pages></ol><button class="rn-arrow" type="button" data-next aria-label="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <p class="rn-caption" data-more-info>Mostrando 1–12 de 24 peças</p>
+</nav>
 <p class="rn-sr" id="rn-live" role="status" aria-live="polite"></p>
 </main>
 
@@ -901,14 +906,13 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
 </footer>
 </div>
 
-<dialog class="rn-drawer" id="rn-drawer" aria-labelledby="h-filtro" data-note="FILTROS · painel lateral&#10;Elementor: sem widget nativo. Usar plugin de filtro de produtos (JetSmartFilters, Filter Everything ou WOOF) no template de arquivo, com o painel em Popup Builder (entrada: botão Filtrar por)&#10;Grupos: Ordenar por (ordenação da página), Catálogo, Cor do ouro, Pedras. Contador de peças ao vivo&#10;PROVISÓRIO: botões só texto (Botões); lista de filtros a definir com a cliente">
+<dialog class="rn-drawer" id="rn-drawer" aria-labelledby="h-filtro" data-note="FILTROS · painel lateral&#10;Elementor: sem widget nativo. Usar plugin de filtro de produtos (JetSmartFilters, Filter Everything ou WOOF) no template de arquivo, com o painel em Popup Builder (entrada: botão Filtrar por)&#10;Grupos: Ordenar por (ordenação da página), Cor do ouro, Pedras. Contador de peças ao vivo&#10;PROVISÓRIO: botões só texto (Botões); lista de filtros a definir com a cliente">
   <form class="rn-drawer__in" id="rn-filtros" method="get" action="#">
     <div class="rn-drawer__head"><h2 class="rn-overline" id="h-filtro">Filtrar e ordenar</h2><button class="rn-btn rn-button rn-drawer__x" type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Fechar</span></button></div>
     <div class="rn-drawer__body">
       <details class="rn-fg" open><summary class="rn-overline">Ordenar por</summary><ul class="rn-list"><li><label class="rn-chk"><input type="radio" name="ordem" value="destaque" checked><span>Em destaque</span></label></li><li><label class="rn-chk"><input type="radio" name="ordem" value="recentes"><span>Mais recentes</span></label></li><li><label class="rn-chk"><input type="radio" name="ordem" value="az"><span>Nome, de A a Z</span></label></li><li><label class="rn-chk"><input type="radio" name="ordem" value="za"><span>Nome, de Z a A</span></label></li></ul></details>
-      <details class="rn-fg"><summary class="rn-overline">Catálogo</summary><ul class="rn-list"><li><label class="rn-chk"><input type="checkbox" name="colecao" value="01"><span>Catálogo 01</span></label></li><li><label class="rn-chk"><input type="checkbox" name="colecao" value="02"><span>Catálogo 02</span></label></li></ul></details>
       <details class="rn-fg"><summary class="rn-overline">Cor do ouro</summary><ul class="rn-list"><li><label class="rn-chk"><input type="checkbox" name="cor" value="branco"><span>Ouro branco</span></label></li><li><label class="rn-chk"><input type="checkbox" name="cor" value="amarelo"><span>Ouro amarelo</span></label></li><li><label class="rn-chk"><input type="checkbox" name="cor" value="rose"><span>Ouro rosé</span></label></li></ul></details>
-      <details class="rn-fg"><summary class="rn-overline">Pedras</summary><ul class="rn-list"><li><label class="rn-chk"><input type="checkbox" name="pedra" value="diamante"><span>Diamante</span></label></li><li><label class="rn-chk"><input type="checkbox" name="pedra" value="safira"><span>Safira</span></label></li><li><label class="rn-chk"><input type="checkbox" name="pedra" value="turquesa"><span>Turquesa</span></label></li></ul></details>
+      <details class="rn-fg"><summary class="rn-overline">Pedras</summary><ul class="rn-list"><li><label class="rn-chk"><input type="checkbox" name="pedra" value="diamante"><span>Diamante</span></label></li><li><label class="rn-chk"><input type="checkbox" name="pedra" value="safira"><span>Safira</span></label></li><li><label class="rn-chk"><input type="checkbox" name="pedra" value="turquesa"><span>Turquesa</span></label></li><li><label class="rn-chk"><input type="checkbox" name="pedra" value="esmeralda"><span>Esmeralda</span></label></li><li><label class="rn-chk"><input type="checkbox" name="pedra" value="tanzanita"><span>Tanzanita</span></label></li><li><label class="rn-chk"><input type="checkbox" name="pedra" value="ametista"><span>Ametista</span></label></li></ul></details>
     </div>
     <div class="rn-drawer__foot">
       <p class="rn-body rn-muted" data-dcount aria-live="polite">24 peças</p>
@@ -1189,11 +1193,11 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
 <script>
 (function(){
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var PAGE=12, shown=PAGE;
+  var PAGE=12, page=1;
   var cards=[].slice.call(document.querySelectorAll(".rn-grid > .rn-card"));
   var banner=document.querySelector(".rn-banner");
   var countEl=document.querySelector("[data-count]"), live=document.getElementById("rn-live");
-  var more=document.querySelector("[data-more]"), moreBtn=more.querySelector("button"), moreInfo=more.querySelector("[data-more-info]");
+  var more=document.querySelector("[data-more]"), prevBtn=more.querySelector("[data-prev]"), nextBtn=more.querySelector("[data-next]"), pagesEl=more.querySelector("[data-pages]"), moreInfo=more.querySelector("[data-more-info]");
   var empty=document.querySelector("[data-empty]");
   var dlg=document.getElementById("rn-drawer"), form=document.getElementById("rn-filtros"), openBtn=document.querySelector("[data-filter]"), openN=openBtn.querySelector("[data-n]");
   var dcount=dlg.querySelector("[data-dcount]");
@@ -1224,20 +1228,31 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
   function render(msg){
     var m=cards.filter(function(c){return match(c,applied);});
     cards.forEach(function(c){c.hidden=true;});
-    m.slice(0,shown).forEach(function(c){c.hidden=false;});
-    if(banner){banner.hidden=total(applied)>0;}
+    var pages=Math.max(1,Math.ceil(m.length/PAGE));if(page>pages){page=pages;}
+    var from=(page-1)*PAGE;
+    m.slice(from,from+PAGE).forEach(function(c){c.hidden=false;});
+    if(banner){banner.hidden=total(applied)>0||page>1;}
     countEl.textContent=pl(m.length);
-    more.hidden=shown>=m.length;
-    moreInfo.textContent="Mostrando "+Math.min(shown,m.length)+" de "+pl(m.length);
+    more.hidden=pages<=1;
+    moreInfo.textContent="Mostrando "+(m.length?from+1:0)+"–"+Math.min(from+PAGE,m.length)+" de "+pl(m.length);
+    pagesEl.textContent="";
+    for(var i=1;i<=pages;i++){var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="rn-pag__n rn-body";b.textContent=i;b.dataset.p=i;b.setAttribute("aria-label","Página "+i);if(i===page){b.setAttribute("aria-current","page");}li.appendChild(b);pagesEl.appendChild(li);}
+    prevBtn.disabled=page<=1;nextBtn.disabled=page>=pages;
     empty.hidden=m.length>0;
     openN.textContent=total(applied)?" ("+total(applied)+")":"";
     if(msg){live.textContent=msg+" "+pl(m.length)+".";}
   }
-  moreBtn.addEventListener("click",function(){
-    var before=shown;shown+=PAGE;render();
-    var first=cards.filter(function(c){return match(c,applied);})[before];
-    if(first){var a=first.querySelector(".rn-card__title a");if(a){a.focus({preventScroll:false});}}
-  });
+  function go(p){
+    page=p;render();
+    var n=Math.max(1,Math.ceil(cards.filter(function(c){return match(c,applied);}).length/PAGE));
+    live.textContent="Página "+page+" de "+n+".";
+    document.querySelector(".rn-bar").scrollIntoView({behavior:reduce?"auto":"smooth"});
+    var first=cards.filter(function(c){return !c.hidden;})[0];
+    if(first){var a=first.querySelector(".rn-card__title a");if(a){a.focus({preventScroll:true});}}
+  }
+  pagesEl.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b&&+b.dataset.p!==page){go(+b.dataset.p);}});
+  prevBtn.addEventListener("click",function(){if(page>1){go(page-1);}});
+  nextBtn.addEventListener("click",function(){go(page+1);});
 
   /* cores: troca a cor selecionada do card */
   document.querySelector(".rn-grid").addEventListener("click",function(e){
@@ -1246,7 +1261,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
     [].forEach.call(card.querySelectorAll(".rn-sw button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
     card.dataset.cor=b.dataset.c;
     var d=card.querySelector("[data-desc-txt]");
-    if(d){var PN={diamante:"Diamante",safira:"Safira",turquesa:"Turquesa"},CN={branco:"Ouro branco",amarelo:"Ouro amarelo",rose:"Ouro rosé"};
+    if(d){var PN={diamante:"Diamante",safira:"Safira",turquesa:"Turquesa",esmeralda:"Esmeralda",tanzanita:"Tanzanita",ametista:"Ametista"},CN={branco:"Ouro branco",amarelo:"Ouro amarelo",rose:"Ouro rosé"};
       var ps=(card.dataset.pedras||"").split(" ").filter(Boolean).map(function(p){return PN[p];});
       d.textContent=CN[b.dataset.c]+(ps.length?(ps.length===1?" e "+ps[0]:", "+ps.slice(0,-1).join(", ")+" e "+ps[ps.length-1]):"");}
     live.textContent=b.getAttribute("aria-label")+" selecionado para "+card.querySelector(".rn-card__title").textContent+".";
@@ -1265,7 +1280,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
   dlg.querySelector("[data-close]").addEventListener("click",function(){dlg.close();});
   dlg.addEventListener("click",function(e){if(e.target===dlg){dlg.close();}});
   dlg.addEventListener("close",function(){openBtn.focus();});
-  form.addEventListener("submit",function(e){e.preventDefault();applied=read();shown=PAGE;reorder();render("Filtros e ordem aplicados.");dlg.close();});
+  form.addEventListener("submit",function(e){e.preventDefault();applied=read();page=1;reorder();render("Filtros e ordem aplicados.");dlg.close();});
 
   /* banner da categoria: liga/desliga na prévia */
   var ht=document.getElementById("rn-hero-toggle"), hero=document.getElementById("rn-chero");
@@ -1279,7 +1294,7 @@ body.has-notes .rn-top>.rn-header[data-note]::before{top:auto;bottom:-8px;transf
   var mq=matchMedia("(max-width:767px)"), vb=[].slice.call(document.querySelectorAll("[data-view]")), view;
   function setView(v,say){view=v;grid.classList.toggle("is-v1",v==="1");grid.classList.toggle("is-v2",v==="2");vb.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.view===v?"true":"false");});if(say){live.textContent=(mq.matches?(v==="1"?"Uma peça por linha.":"Duas peças por linha."):(v==="1"?"Grade padrão.":"Grade com mais peças por linha."));}}
   vb.forEach(function(x){x.addEventListener("click",function(){setView(x.dataset.view,true);});});
-  function defView(){setView(mq.matches?"2":"1");}
+  function defView(){setView("1");}
   if(mq.addEventListener){mq.addEventListener("change",defView);}else if(mq.addListener){mq.addListener(defView);}
   defView();
   render();
